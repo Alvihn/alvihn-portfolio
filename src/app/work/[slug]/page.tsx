@@ -17,12 +17,13 @@ export async function generateMetadata({
   if (!project) return {}
 
   const title = `${project.title} — ${project.eyebrow}`
+  const image = { url: `/work/${slug}/og.png`, width: 1200, height: 630, alt: title }
   return {
     title,
     description: project.description,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { type: "article", url: `/work/${slug}`, title, description: project.description },
-    twitter: { card: "summary_large_image", title, description: project.description },
+    openGraph: { type: "article", url: `/work/${slug}`, title, description: project.description, images: [image] },
+    twitter: { card: "summary_large_image", title, description: project.description, images: [image.url] },
   }
 }
 

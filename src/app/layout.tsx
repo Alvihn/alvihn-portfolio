@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: ['Alvin Tamale', 'software engineer', 'full-stack developer', 'systems builder', 'Kampala', 'Uganda', 'AI', 'fintech', 'agritech', 'Spring Boot', 'Next.js', 'Python'],
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: '/', title: site.title, description: site.tagline },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.tagline },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: '/', title: site.title, description: site.tagline, images: [{ url: '/og.png', width: 1200, height: 630, alt: site.title }] },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.tagline, images: ['/og.png'] },
   robots: { index: true, follow: true },
 };
 

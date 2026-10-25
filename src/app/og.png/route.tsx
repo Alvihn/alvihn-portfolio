@@ -1,11 +1,11 @@
 import { site } from "@/data/site"
-import { ogSize, renderOgCard } from "./og-card"
+import { renderOgCard } from "../og-card"
 
-export const alt = site.title
-export const size = ogSize
-export const contentType = "image/png"
+// A route named og.png (not the opengraph-image convention) so the static
+// export writes a real .png file that GitHub Pages serves as image/png
+export const dynamic = "force-static"
 
-export default function Image() {
+export function GET() {
   return renderOgCard({
     eyebrow: "System online",
     title: "I build intelligent systems.",
@@ -13,5 +13,3 @@ export default function Image() {
     footer: site.role,
   })
 }
-
-export const dynamic = "force-static"
