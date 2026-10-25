@@ -100,7 +100,7 @@ export function SiteNav() {
     <header className="site-nav" data-hidden={hidden && !open ? "" : undefined} data-open={open ? "" : undefined}>
       <div className="site-nav__bar">
         <a href="#top" className="site-nav__brand mono" aria-label={`${site.name}, back to top`}>
-          <span className="site-nav__mark">AT</span>
+          <img className="site-nav__mark" src={site.logo} alt="" width={56} height={32} />
           <span className="site-nav__name">ALVIN TAMALE</span>
         </a>
 

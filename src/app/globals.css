@@ -244,7 +244,7 @@ a { color: inherit; text-decoration: none; }
 .site-nav[data-hidden] { transform: translateY(-100%); }
 .site-nav__bar { width: min(var(--max), calc(100% - 48px)); height: 56px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
 .site-nav__brand { display: flex; align-items: center; gap: 12px; color: #dcd9e8; font-size: .6rem; letter-spacing: .2em; white-space: nowrap; }
-.site-nav__mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(154,112,255,.45); background: rgba(154,112,255,.08); color: #c9b8ff; font-weight: 600; letter-spacing: .04em; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.site-nav__mark { display: block; width: 56px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(120,90,255,.35)); }
 .site-nav__links { margin-left: auto; }
 .site-nav__links ol { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .site-nav__links a { position: relative; display: flex; align-items: baseline; gap: 7px; padding: 10px; color: #8d8c9b; font: 500 .6rem/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: color .25s ease; }
