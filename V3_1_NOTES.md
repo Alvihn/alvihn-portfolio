@@ -187,3 +187,10 @@ Short sentences, strong verbs; show the thinking instead of claiming it. Headlin
 ## Nav docks only over the hero; CV link out of the bar (2026-11-14)
 - `SiteNav.tsx`: the bar is docked full-width only while the hero is behind it. Once the hero's bottom edge passes under the bar (`#top` bottom ≤ 64px) it floats, and stays floating in either scroll direction until you are back in the hero. Replaces the scroll-direction rule.
 - Removed the `CV ↓` download from the bar (and its `.site-nav__cv` styles). The CV stays in Contact and the hero line.
+
+## Availability signal (2026-12-03)
+- Contract ended 30 Nov 2026, so the site now says you're free for new work. Text lives in `site.availability` / `site.availabilityShort` (`src/data/site.ts`); update or remove both once you take a new role.
+- Hero: green pill above the kicker, "AVAILABLE FOR NEW WORK · DEC 2026", links to `#contact`, fades in with the kicker. Green so it reads as a status, not another violet accent.
+- Contact: module status "OPEN TO WORK" → "AVAILABLE NOW"; a green-dot line "Available for new work from December 2026" above the links.
+- Checked on the production build at 1272px and in a 360px iframe (one line, no horizontal overflow).
+- Also: Next.js 16.4.2 → 16.5.0 (security advisories); npm audit 0 vulnerabilities.

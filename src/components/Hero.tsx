@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react"
 import { motionOff } from "@/lib/motion"
+import { site } from "@/data/site"
 
 type NodePoint = {
   x: number
@@ -420,6 +421,10 @@ export function Hero() {
       </div>
 
       <div className="hero-content">
+        <a href="#contact" className="hero-available mono hero-in hero-in--kicker">
+          <span className="hero-available__dot" aria-hidden="true" />
+          {site.availabilityShort.toUpperCase()}
+        </a>
         <p className="eyebrow hero-kicker hero-in hero-in--kicker">
           SOFTWARE ENGINEER · SYSTEMS BUILDER · AI / AUTOMATION
         </p>
