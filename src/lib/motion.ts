@@ -17,6 +17,6 @@ export function setMotion(on: boolean) {
   window.dispatchEvent(new Event(MOTION_EVENT))
 }
 
-// Runs before first paint (inlined in <head>): applies the saved motion choice and, if the intro has
-// already played this visit (or motion is off), marks it skipped so the hero renders complete.
-export const bootScript = `try{var d=document.documentElement;if(localStorage.getItem("motion")==="off")d.dataset.motion="off";d.dataset.intro=sessionStorage.getItem("intro-seen")||d.dataset.motion?"skip":"play"}catch(e){}`
+// Runs before first paint (inlined in <head>): applies the saved motion choice. Every full page load
+// (incl. reload) plays the intro unless motion is off; client navigation back to the home page skips it (Hero.tsx).
+export const bootScript = `try{var d=document.documentElement;if(localStorage.getItem("motion")==="off")d.dataset.motion="off";d.dataset.intro=d.dataset.motion?"skip":"play"}catch(e){}`

@@ -19,5 +19,6 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/alvin-tamale-740652211",
   // Plain <a> tags skip basePath, so prefix public files by hand
   cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Alvin_Tamale_CV.pdf`,
+  portrait: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/alvin-portrait.webp`,
   logo: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/at-mark.png`,
 }

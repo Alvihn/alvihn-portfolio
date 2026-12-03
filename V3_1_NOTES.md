@@ -169,3 +169,21 @@ Short sentences, strong verbs; show the thinking instead of claiming it. Headlin
 - Case studies: "← Back to systems" now goes to `/#work` (lands on the Systems module, intro skipped). The bottom has PREVIOUS / NEXT SYSTEM cards (wrap around, so every case has both) above "View all systems ↗"; they stack on phones.
 - Reduced-motion block now also forces `animation-iteration-count: 1` (infinite loops at .01ms were flickering instead of stopping).
 - Checked on the production build (port 3107): nav links/hash/progress/hide-show, motion switch + localStorage, menu + Escape, key-to-skip, back link landing, prev/next hrefs. Not checked: phone width visually (automation window wouldn't resize).
+
+## Floating nav, intro on reload, per-letter float, new CV (2026-11-08)
+- Nav (`SiteNav.tsx`): no longer hides on scroll down. Scrolling down lifts it into a floating rounded panel (`.site-nav[data-float]`: 12px from the top, inset 16px, border + glow); scrolling up or reaching the top (≤24px) docks it back as the full-width bar. The progress line and the ≤1280px menu dropdown follow the panel.
+- Intro played only once per tab (sessionStorage `intro-seen`), so a reload skipped the INTELLIGENT assembly. Now every full load/reload plays it; `bootScript` no longer reads sessionStorage. A module-level `introSeen` flag in Hero.tsx still skips it on client navigation back from a case study. Motion OFF still skips it.
+- I BUILD / SYSTEMS. float letter by letter: each letter sits in a `.hero-float` wrapper (own duration 4.2–7.2s, rise, sway, tilt from `letterFloat()` in Hero.tsx) that starts as that letter lands; the inner `.hero-letter` keeps the entrance and hover lift. Word-level `heroFloatBuild` / `heroFloatSystems` removed. INTELLIGENT keeps its whole-word float.
+- `public/Alvin_Tamale_CV.pdf` replaced with the Nov 2026 CV from the Desktop (correct LinkedIn handle: alvin-tamale-740652211).
+- Checked: `tsc` + `npm run build` pass; on the production build a reload gives `data-intro="play"` with the plates animating and 15 floating letters. Floating nav not verified visually (Chrome automation froze).
+
+## Portrait in the Contact circle (2026-11-08)
+- `public/alvin-portrait.webp` (495×760, transparent cut-out of the illustrated portrait from Desktop/Alvin.jpg); path in `site.portrait` (basePath-prefixed).
+- `ContactOrbit.tsx` now renders a soft violet/blue halo + the portrait inside the circle. It's tinted violet (grayscale + sepia + hue-rotate) and goes full colour on hover; the neck fades out via a mask. After the circle pops in, the portrait rises in (`portraitIn`, 1.4s, +0.45s). Alt text: "Illustrated portrait of Alvin Tamale".
+- Layout: copy, links and CV line sit in `.contact-main`; it and the circle share `.contact-body` (flex). Desktop: the circle (min(440px, 36vw)) is its own right-hand column under the headline. The old absolute circle (600px, top-right) sat under "WORTH BUILDING?" and was cropped by the module edge. ≤1024px: `.contact-body` is a block and the circle is centred under the CV line (360px max).
+- The portrait's drop-shadow was removed: the fade-out mask clipped the glow at the image box, which showed as a faint rectangle. The halo gives the glow instead.
+- Checked on the production build (1272px wide): pops in at the bottom, rises in violet, full colour on hover, no overlap with the headline, no box edge. The floating nav also checked: it floats on scroll down and docks on scroll up. Not checked: phone width (the automation window won't resize).
+
+## Nav docks only over the hero; CV link out of the bar (2026-11-14)
+- `SiteNav.tsx`: the bar is docked full-width only while the hero is behind it. Once the hero's bottom edge passes under the bar (`#top` bottom ≤ 64px) it floats, and stays floating in either scroll direction until you are back in the hero. Replaces the scroll-direction rule.
+- Removed the `CV ↓` download from the bar (and its `.site-nav__cv` styles). The CV stays in Contact and the hero line.

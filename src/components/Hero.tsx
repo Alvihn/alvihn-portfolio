@@ -93,6 +93,25 @@ const plates: Plate[] = (() => {
   }
   return result
 })()
+// I BUILD / SYSTEMS. letters each float on their own: different duration, height, sway and tilt,
+// starting once that letter has landed (entrance 1.4s). Deterministic so server and client match.
+function letterFloat(lineIndex: number, index: number): React.CSSProperties {
+  const n = (k: number) => {
+    const v = Math.sin((lineIndex + 1) * 97.13 + index * 12.9898 + k * 78.233) * 43758.5453
+    return v - Math.floor(v)
+  }
+  const land = LINE_DELAY[lineIndex] + index * 0.09 + 1.4
+  return {
+    "--fd": `${land.toFixed(2)}s`,
+    "--fdur": `${(4.2 + n(1) * 3).toFixed(2)}s`,
+    "--fy": `${(-(0.04 + n(2) * 0.06)).toFixed(3)}em`,
+    "--fx": `${((n(3) - 0.5) * 0.04).toFixed(3)}em`,
+    "--fr": `${((n(4) - 0.5) * 5).toFixed(1)}deg`,
+    // Negative offset into the loop so neighbours are out of phase when skipping the intro
+    "--fo": `${(-n(5) * 4).toFixed(2)}s`,
+  } as React.CSSProperties
+}
+
 // Hero canvas runs at 30fps, like the backdrop, and stops while scrolled out of view
 const FRAME_MS = 1000 / 30
 
@@ -345,23 +364,23 @@ function HeroField() {
   return <canvas ref={canvasRef} className="hero-field" aria-hidden="true" />
 }
 
-// The opening plays once per visit (sessionStorage). Any key, click, wheel, touch or scroll, or the
+// Set once the opening has played or been skipped. Module state, so it resets on every full page
+// load (the intro plays again on reload) but survives client navigation (back from a case study).
+let introSeen = false
+
+// The opening plays on every full page load. Any key, click, wheel, touch or scroll, or the
 // SKIP INTRO button, finishes it at once: html[data-intro="skip"] turns the CSS reveal off (globals.css)
 // and the canvas jumps past its boot sequence. On a full load, bootScript (layout) sets it before paint.
 export function Hero() {
   // Coming back via client navigation: mark it before paint so the reveal doesn’t replay
   useLayoutEffect(() => {
-    try {
-      if (sessionStorage.getItem("intro-seen")) document.documentElement.dataset.intro = "skip"
-    } catch {}
+    if (introSeen) document.documentElement.dataset.intro = "skip"
   }, [])
 
   useEffect(() => {
     const root = document.documentElement
     const remember = () => {
-      try {
-        sessionStorage.setItem("intro-seen", "1")
-      } catch {}
+      introSeen = true
     }
     if (root.dataset.intro === "skip" || motionOff()) return remember()
     root.dataset.intro = "play"
@@ -431,12 +450,14 @@ export function Hero() {
             ) : (
             <span key={line.text} className={line.className}>
               {Array.from(line.text).map((char, index) => (
-                <span
-                  key={`${line.text}-${index}`}
-                  className={`hero-letter ${index % 2 === 0 ? "hero-letter--tilt-l" : "hero-letter--tilt-r"}`}
-                  style={{ "--d": `${LINE_DELAY[lineIndex] + index * 0.09}s` } as React.CSSProperties}
-                >
-                  {char === " " ? "\u00A0" : char}
+                // Outer span floats on its own rhythm; inner span keeps the entrance + hover lift
+                <span key={`${line.text}-${index}`} className="hero-float" style={letterFloat(lineIndex, index)}>
+                  <span
+                    className={`hero-letter ${index % 2 === 0 ? "hero-letter--tilt-l" : "hero-letter--tilt-r"}`}
+                    style={{ "--d": `${LINE_DELAY[lineIndex] + index * 0.09}s` } as React.CSSProperties}
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </span>
                 </span>
               ))}
             </span>

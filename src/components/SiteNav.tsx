@@ -15,27 +15,26 @@ const modules = [
 ]
 
 // Fixed HUD bar: jump links to every module, the module in view (also kept in the URL hash),
-// a scroll progress line and a motion switch. Slides away while scrolling down, back on the way up.
+// a scroll progress line and a motion switch. Docked to the top edge while the hero is behind it;
+// once the hero has scrolled away it stays a floating panel, whichever way you scroll.
 export function SiteNav() {
   const progress = useRef<HTMLSpanElement>(null)
   const [active, setActive] = useState<string | null>(null)
-  const [hidden, setHidden] = useState(false)
+  const [floating, setFloating] = useState(false)
   const [open, setOpen] = useState(false)
   const [motion, setMotionState] = useState<"on" | "off" | "system">("on")
 
   // Progress line is written straight to the DOM (no re-render per scroll frame)
   useEffect(() => {
-    let lastY = window.scrollY
     let frame = 0
+    const hero = document.getElementById("top")
     const update = () => {
       frame = 0
       const y = window.scrollY
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`
-      if (Math.abs(y - lastY) > 6) {
-        setHidden(y > lastY && y > 160)
-        lastY = y
-      }
+      // Float once the hero's bottom edge has passed under the bar (~64px tall)
+      setFloating(hero ? hero.getBoundingClientRect().bottom <= 64 : y > 24)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -97,7 +96,7 @@ export function SiteNav() {
   }, [open])
 
   return (
-    <header className="site-nav" data-hidden={hidden && !open ? "" : undefined} data-open={open ? "" : undefined}>
+    <header className="site-nav" data-float={floating ? "" : undefined} data-open={open ? "" : undefined}>
       <div className="site-nav__bar">
         <a href="#top" className="site-nav__brand mono" aria-label={`${site.name}, back to top`}>
           <img className="site-nav__mark" src={site.logo} alt="" width={56} height={32} />
@@ -129,7 +128,6 @@ export function SiteNav() {
           >
             MOTION <b>{motion === "on" ? "ON" : "OFF"}</b>
           </button>
-          <a href={site.cv} download="Alvin_Tamale_CV.pdf" className="site-nav__cv mono">CV ↓</a>
           <a href="#contact" className="site-nav__cta mono">CONTACT</a>
           <button
             type="button"
