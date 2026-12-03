@@ -14,5 +14,7 @@ const nextConfig: NextConfig = {
     images: { unoptimized: true },
   }),
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // AGENTS.md keeps only the "read the bundled docs" rule; no upgrade-reminder block
+  experimental: { agentUpgrade: false },
 };
 export default nextConfig;
