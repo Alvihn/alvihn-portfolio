@@ -75,7 +75,7 @@ export function Constellation() {
 
   return (
     <section id="toolbox" className="section constellation-section">
-      <SectionLabel index="03" status="INTERACTIVE">TOOLBOX · SYSTEM MAP</SectionLabel>
+      <SectionLabel index="04" status="INTERACTIVE">TOOLBOX · SYSTEM MAP</SectionLabel>
       <div className="section-heading">
         <div>
           <p className="eyebrow">THE TOOLBOX</p>

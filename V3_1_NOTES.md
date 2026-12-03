@@ -194,3 +194,12 @@ Short sentences, strong verbs; show the thinking instead of claiming it. Headlin
 - Contact: module status "OPEN TO WORK" → "AVAILABLE NOW"; a green-dot line "Available for new work from December 2026" above the links.
 - Checked on the production build at 1272px and in a 360px iframe (one line, no horizontal overflow).
 - Also: Next.js 16.4.2 → 16.5.0 (security advisories); npm audit 0 vulnerabilities.
+
+## Open Lab module (2026-12-03)
+- The case studies are former-employer IP (contract ended 30 Nov 2026), so proof now comes from two public, open-source builds with fictional data:
+  - Lab.01 Explainable Credit Decisions: https://alvihn.github.io/credit-decision-lab/ (repo `Alvihn/credit-decision-lab`, local `D:/2026/credit-decision-lab`)
+  - Lab.02 Evidence Finder: https://alvihn.github.io/evidence-finder/ (repo `Alvihn/evidence-finder`, local `D:/2026/evidence-finder`)
+- New module `MOD.03 OPEN LAB` (`src/components/Lab.tsx`, data in `src/data/labs.ts`) sits right after Selected Systems: "Don’t take my word for it. Try it." Two cards, each with a green LIVE light, what it shows, a flow strip, stack, and Source ↗ / Open demo ↗ links (new tab).
+- Modules after it shifted by one: Toolbox 04, Philosophy 05, Evolution 06, Direction 07, Contact 08. Nav has 8 links and still fits one row above 1280px (checked at 1290 and 1440).
+- Accent lavender; cards stack below 1024px. Checked on the dev server at 640px and 1440px.
+- To add a lab: append to `labs` in `src/data/labs.ts`; the status ("N LIVE DEMOS") updates itself.

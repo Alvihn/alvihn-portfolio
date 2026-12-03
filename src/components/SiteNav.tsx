@@ -7,11 +7,12 @@ import { MOTION_EVENT, motionOff, setMotion, systemReducedMotion } from "@/lib/m
 const modules = [
   { id: "premise", index: "01", name: "Premise" },
   { id: "work", index: "02", name: "Systems" },
-  { id: "toolbox", index: "03", name: "Toolbox" },
-  { id: "approach", index: "04", name: "Philosophy" },
-  { id: "about", index: "05", name: "Evolution" },
-  { id: "direction", index: "06", name: "Direction" },
-  { id: "contact", index: "07", name: "Contact" },
+  { id: "lab", index: "03", name: "Lab" },
+  { id: "toolbox", index: "04", name: "Toolbox" },
+  { id: "approach", index: "05", name: "Philosophy" },
+  { id: "about", index: "06", name: "Evolution" },
+  { id: "direction", index: "07", name: "Direction" },
+  { id: "contact", index: "08", name: "Contact" },
 ]
 
 // Fixed HUD bar: jump links to every module, the module in view (also kept in the URL hash),

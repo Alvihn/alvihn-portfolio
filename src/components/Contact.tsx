@@ -6,7 +6,7 @@ import { Pour } from "./Pour"
 export function Contact() {
   return (
     <section id="contact" className="contact-section">
-      <SectionLabel index="07" status="AVAILABLE NOW">CONTACT</SectionLabel>
+      <SectionLabel index="08" status="AVAILABLE NOW">CONTACT</SectionLabel>
       <p className="eyebrow">NEXT SYSTEM</p>
       <h2><Pour>HAVE A PROBLEM<br /><em>WORTH BUILDING?</em></Pour></h2>
       <div className="contact-body">

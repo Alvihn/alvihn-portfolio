@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact"
 import { Direction } from "@/components/Direction"
 import { Experience } from "@/components/Experience"
 import { Hero } from "@/components/Hero"
+import { Lab } from "@/components/Lab"
 import { Philosophy } from "@/components/Philosophy"
 import { SectionLabel } from "@/components/SectionLabel"
 import { Pour } from "@/components/Pour"
@@ -50,6 +51,7 @@ export default function Home() {
         </section>
 
         <Systems />
+        <Lab />
         <Constellation />
         <Philosophy />
         <Experience />

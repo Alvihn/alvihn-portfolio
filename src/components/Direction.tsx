@@ -13,7 +13,7 @@ const stages = [
 export function Direction() {
   return (
     <section id="direction" className="section direction-section">
-      <SectionLabel index="06" status="IN PROGRESS">DIRECTION</SectionLabel>
+      <SectionLabel index="07" status="IN PROGRESS">DIRECTION</SectionLabel>
       <div className="direction-shell">
         <div className="direction-intro">
           <p className="eyebrow">CURRENT DIRECTION</p>

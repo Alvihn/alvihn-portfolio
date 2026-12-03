@@ -49,7 +49,7 @@ export function Experience() {
 
   return (
     <section id="about" className="section experience-section">
-      <SectionLabel index="05" status="5 STAGES">EVOLUTION</SectionLabel>
+      <SectionLabel index="06" status="5 STAGES">EVOLUTION</SectionLabel>
       <SectionIntro />
       <div
         className={`timeline${animated ? " is-animated" : ""}${active === null ? "" : " has-active"}`}
