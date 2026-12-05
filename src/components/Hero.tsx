@@ -423,7 +423,7 @@ export function Hero() {
       <div className="hero-content">
         <a href="#contact" className="hero-available mono hero-in hero-in--kicker">
           <span className="hero-available__dot" aria-hidden="true" />
-          {site.availabilityShort.toUpperCase()}
+          {site.availability.toUpperCase()}
         </a>
         <p className="eyebrow hero-kicker hero-in hero-in--kicker">
           SOFTWARE ENGINEER · SYSTEMS BUILDER · AI / AUTOMATION

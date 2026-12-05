@@ -10,13 +10,12 @@ export const site = {
   name: "Alvin Tamale",
   title: "Alvin Tamale — Software Engineer & Systems Builder",
   description:
-    "Software engineer in Kampala building intelligent systems across AI, fintech and agritech. Explore ECHO, UGAAP / AVCF and LOAN-NEXTGEN.",
+    "Software engineer in Kampala building intelligent systems across AI, fintech and agritech. Explore systems for operational intelligence, agricultural finance and micro-lending.",
   tagline: "I build intelligent systems that turn complex real-world problems into usable technology.",
   role: "Software Engineer · Systems Builder",
   location: "Kampala, Uganda",
-  // Shown in the hero badge and Contact. Update or remove once you've taken a new role.
-  availability: "Available for new work from December 2026",
-  availabilityShort: "Available for new work · Dec 2026", // hero badge; fits one line on phones
+  // Shown in the hero badge only. Update or remove once you've taken a new role.
+  availability: "Available for new work",
   email: "tamalealvin001@gmail.com",
   github: "https://github.com/Alvihn",
   linkedin: "https://www.linkedin.com/in/alvin-tamale-740652211",

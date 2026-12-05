@@ -18,9 +18,9 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "echo",
+    slug: "knowledge-engine",
     code: "01",
-    title: "ECHO",
+    title: "KNOWLEDGE ENGINE",
     eyebrow: "Operational Intelligence",
     description:
       "Turns scattered organizational knowledge into context, evidence and decisions teams can act on.",
@@ -39,9 +39,9 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "ugaap-avcf",
+    slug: "agri-finance",
     code: "02",
-    title: "UGAAP / AVCF",
+    title: "AGRI-FINANCE",
     eyebrow: "Agricultural Finance Infrastructure",
     description:
       "Connects banks, cooperatives, farmers and buyers through one traceable workflow — from financing to farmer settlement.",
@@ -60,10 +60,10 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "loan-nextgen",
+    slug: "micro-lending",
     code: "03",
-    title: "LOAN-NEXTGEN",
-    eyebrow: "Intelligent Micro-Lending",
+    title: "MICRO-LENDING",
+    eyebrow: "Credit Decisioning",
     description:
       "Evaluates borrowers beyond credit history — combining identity, device, telecom and financial signals into explainable loan decisions.",
     role: "Backend architecture · Scoring model · Integration design",

@@ -40,7 +40,7 @@ Short sentences, strong verbs; show the thinking instead of claiming it. Headlin
 - Removed System Mode: it linked to the same three projects as Selected Systems.
 - New `Direction` section in the same slot (after Evolution, before Contact), so the page reads past → future → contact.
 - Five stages on a vertical spine with a signal travelling down it: AI Agents → Automation → Operational Intelligence → Decision Systems → Intelligent Infrastructure.
-- The middle three stages link to the project that grounds them (UGAAP / AVCF, ECHO, LOAN-NEXTGEN); the first is marked EXPLORING and the last NEXT.
+- The middle three stages link to the project that grounds them (Agri-Finance, Knowledge Engine, Micro-Lending); the first is marked EXPLORING and the last NEXT.
 - Contact links now point to the real GitHub and LinkedIn profiles.
 
 ## Toolbox → interactive system map
@@ -52,7 +52,7 @@ Short sentences, strong verbs; show the thinking instead of claiming it. Headlin
 - Buttons throughout, so it works with the keyboard; phones get a zig-zag layout so labels don't collide; reduced-motion hides the flowing current.
 
 ### Stack corrections + layout fixes
-- Next.js is ECHO-only. UGAAP / AVCF is Spring Boot + Angular + PostgreSQL. LOAN-NEXTGEN no longer lists Next.js. Angular added to the map's interface layer.
+- Next.js is Knowledge Engine-only. Agri-Finance is Spring Boot + Angular + PostgreSQL. Micro-Lending no longer lists Next.js. Angular added to the map's interface layer.
 - Layer labels now sit in their own left gutter, so no node can cover them at any width.
 - Toolbox panel stacks under the map below 1024px; project hubs compact on ≤380px phones.
 - Hero headline scales down on phones (17vw) — `INTELLIGENT` was running ~10px past the screen edge on every phone width.

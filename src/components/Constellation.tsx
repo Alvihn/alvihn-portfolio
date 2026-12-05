@@ -11,7 +11,7 @@ type Selection = { kind: "tool" | "system"; id: string } | null
 // Tools sit in layers; links to systems are derived from each project's technologies.
 // `m` is the narrow-screen position: rows zig-zag so labels don't collide.
 const tools = [
-  { name: "Next.js", layer: "INTERFACE", x: 18, y: 13, m: [20, 10], role: "The interface layer for ECHO — where people meet the system and act on what it surfaces." },
+  { name: "Next.js", layer: "INTERFACE", x: 18, y: 13, m: [20, 10], role: "The interface layer for the knowledge engine — where people meet the system and act on what it surfaces." },
   { name: "Angular", layer: "INTERFACE", x: 70, y: 13, m: [76, 10], role: "Structured front-ends for operational workflows — the screens lenders, banks and cooperatives work in." },
   { name: "AI / RAG", layer: "INTELLIGENCE", x: 9, y: 35, m: [20, 27], role: "Retrieval and generation over organizational knowledge — turning documents into evidence and answers." },
   { name: "Python", layer: "INTELLIGENCE", x: 32, y: 35, m: [38, 40], role: "What I reach for when a system has to think: data processing, AI pipelines and automation." },
@@ -35,9 +35,9 @@ function useNarrow() {
 }
 
 const systemPositions: Record<string, { x: number; y: number }> = {
-  echo: { x: 18, y: 61 },
-  "loan-nextgen": { x: 50, y: 61 },
-  "ugaap-avcf": { x: 82, y: 61 },
+  "knowledge-engine": { x: 18, y: 61 },
+  "micro-lending": { x: 50, y: 61 },
+  "agri-finance": { x: 82, y: 61 },
 }
 
 const layers = [

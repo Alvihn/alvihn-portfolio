@@ -15,10 +15,6 @@ export function Contact() {
             <Pour start={0.95} step={0.018}>A difficult problem, an unfinished idea, or a system that needs rethinking?
             Let’s build it.</Pour>
           </p>
-          <p className="contact-available mono">
-            <span className="hero-available__dot" aria-hidden="true" />
-            {site.availability}
-          </p>
           <div className="contact-links">
             <a href="mailto:tamalealvin001@gmail.com">Email ↗</a>
             <a href="https://github.com/Alvihn" target="_blank" rel="noreferrer">GitHub ↗</a>

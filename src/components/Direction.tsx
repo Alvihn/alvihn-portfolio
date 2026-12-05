@@ -4,9 +4,9 @@ import { Pour } from "./Pour"
 
 const stages = [
   { title: "AI AGENTS", text: "Software that can reason over context and take the next step.", status: "EXPLORING" },
-  { title: "AUTOMATION", text: "Workflows that run themselves, with people where judgement matters.", project: ["UGAAP / AVCF", "/work/ugaap-avcf"] },
-  { title: "OPERATIONAL INTELLIGENCE", text: "Turning what an organization knows into what it does.", project: ["ECHO", "/work/echo"] },
-  { title: "DECISION SYSTEMS", text: "Consistent, explainable decisions — made at scale.", project: ["LOAN-NEXTGEN", "/work/loan-nextgen"] },
+  { title: "AUTOMATION", text: "Workflows that run themselves, with people where judgement matters.", project: ["AGRI-FINANCE", "/work/agri-finance"] },
+  { title: "OPERATIONAL INTELLIGENCE", text: "Turning what an organization knows into what it does.", project: ["KNOWLEDGE ENGINE", "/work/knowledge-engine"] },
+  { title: "DECISION SYSTEMS", text: "Consistent, explainable decisions — made at scale.", project: ["MICRO-LENDING", "/work/micro-lending"] },
   { title: "INTELLIGENT INFRASTRUCTURE", text: "Systems that learn from what happened and improve themselves.", status: "NEXT" },
 ]
 
