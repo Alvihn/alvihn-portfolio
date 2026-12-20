@@ -129,7 +129,6 @@ export default async function ProjectPage({
         <h2>Let’s talk about your system.</h2>
         <div className="case-cta__links">
           <a href={`mailto:${site.email}?subject=${encodeURIComponent(`About ${project.title.toLowerCase()}`)}`} className="hero-button hero-button--primary">Email me</a>
-          <a href={site.cv} download="Alvin_Tamale_CV.pdf" className="hero-button">Download CV</a>
           <Link href="/#lab" className="hero-button">Try the live demos</Link>
         </div>
       </section>
