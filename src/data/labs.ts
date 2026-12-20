@@ -87,7 +87,7 @@ export const labs: Lab[] = [
       "A local-first Android app that turns a phone's money SMS into a record of what was actually spent. Moves between your own accounts count as transfers, not spending, and the database is encrypted on the phone.",
     shows: ["Transfer matching", "Fees counted as spending", "Review inbox, no guessing", "Encrypted on-device"],
     flow: ["INBOX", "PARSER", "LEDGER", "REVIEW", "WEEKLY SUMMARY"],
-    stack: ["Kotlin", "Jetpack Compose", "Room", "SQLCipher"],
+    stack: ["Kotlin", "Jetpack Compose", "Room"],
     demo: "/lab/ssento",
     demoNote: {
       runs: "A made-up week of messages read by the public SMS Money Parser, then counted the way the app counts them: spending, income, transfers between your own lines, and what needs review.",
@@ -100,14 +100,14 @@ export const labs: Lab[] = [
     title: "HybridBot",
     eyebrow: "Trading systems",
     description:
-      "A multi-broker crypto, forex and stock trading bot built from a study of 56 popular bot strategies. It keeps the filters that helped them survive and removes the loss-chasing that blew them up.",
-    shows: ["Risk presets", "Hard circuit breakers", "No size-up after a loss", "Backtest before live"],
-    flow: ["CANDLES", "TREND FILTER", "ENTRY", "RISK GATES", "EXIT"],
-    stack: ["Python", "ccxt", "OANDA", "Alpaca"],
+      "A rule-based trading bot built around risk control: every trade has its exits set before it opens, size never grows to win back a loss, and hard safety stops end the day or the bot when losses pile up.",
+    shows: ["Exits set before entry", "Risk-based sizing", "Daily loss limit", "Drawdown kill switch"],
+    flow: ["PRICES", "SIGNAL", "SIZING", "SAFETY RULES", "EXIT"],
+    stack: ["Python", "Backtesting", "Paper trading"],
     demo: "/lab/hybridbot",
     demoNote: {
-      runs: "A re-creation of the bot's strategy and risk rules, backtested in your browser on made-up prices. Switch profiles to see the circuit breakers change.",
-      leftOut: "The bot is private. Broker connections, live and paper trading, real market data and the dashboard aren't part of this page, and nothing here is trading advice.",
+      runs: "A simulation of how the bot works: a generic textbook signal and adjustable safety rules, backtested in your browser on made-up prices.",
+      leftOut: "The bot is private. Its real strategy, settings, broker connections and data aren't part of this page, and nothing here is trading advice.",
     },
   },
   {
@@ -116,14 +116,14 @@ export const labs: Lab[] = [
     title: "LinkedIn Autopilot",
     eyebrow: "Automation",
     description:
-      "A self-improving posting pipeline on GitHub Actions: Notion queue to Buffer every day, then a weekly pass that measures what worked, updates a playbook and drafts the next posts for approval.",
-    shows: ["Wins measured, not guessed", "Confidence per label", "One experiment at a time", "Drafts wait for approval"],
-    flow: ["NOTION", "BUFFER", "METRICS", "PLAYBOOK", "DRAFTS"],
-    stack: ["Python", "GitHub Actions", "Notion API", "Buffer API"],
+      "A self-improving posting pipeline on GitHub Actions: approved posts are scheduled every day, then a weekly pass measures what worked, updates a playbook and drafts the next posts for approval.",
+    shows: ["Wins measured, not guessed", "A playbook that updates itself", "One experiment at a time", "Drafts wait for approval"],
+    flow: ["QUEUE", "SCHEDULER", "METRICS", "PLAYBOOK", "DRAFTS"],
+    stack: ["Python", "GitHub Actions", "REST APIs"],
     demo: "/lab/linkedin-autopilot",
     demoNote: {
-      runs: "A re-creation of the weekly analysis on made-up posts: wins against the median, a confidence for every label, and next week's plan with one experiment.",
-      leftOut: "The pipeline is private. Notion, Buffer, LinkedIn and the AI drafting aren't connected here, and no post is real.",
+      runs: "A simulation of the weekly feedback loop on made-up posts, with simplified rules: which kinds of post beat the median, and next week's plan with one experiment.",
+      leftOut: "The pipeline is private. Its real rules, labels, prompts, accounts and post data aren't part of this page, and no post is real.",
     },
   },
 ]
