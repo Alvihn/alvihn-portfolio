@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef } from "react"
-import { motionOff } from "@/lib/motion"
+import { liteDevice, motionOff } from "@/lib/motion"
 import { site } from "@/data/site"
 
 type NodePoint = {
@@ -28,29 +28,29 @@ const lines = [
 ]
 
 // Startup sequence (ms): ignition → ring → nodes → connections → online → pulses.
-// Deliberately slow: the hero reveal is the site's opening statement.
+// Kept short: the name, lead and buttons are readable from the first paint, the title finishes ~4s in.
 const BOOT = {
   ignition: 0,
-  ring: 800,
-  nodesStart: 1200,
-  nodesEnd: 3600,
-  linksStart: 2400,
-  linksEnd: 4000,
-  pulses: 5000,
+  ring: 600,
+  nodesStart: 900,
+  nodesEnd: 2800,
+  linksStart: 1800,
+  linksEnd: 3200,
+  pulses: 3800,
 }
 // Past every BOOT stage: where the canvas jumps to when the intro is skipped
-const BOOT_DONE = 6000
+const BOOT_DONE = 4500
 // Whole hero opening, incl. the INTELLIGENT current starting (globals.css)
-const INTRO_MS = 6200
+const INTRO_MS = 4400
 const INTRO_SKIP_EVENT = "introskip"
 // When each title line starts (s): I BUILD, then INTELLIGENT, then SYSTEMS.
 // The text reveal itself is CSS (heroLetterIn / heroPlateIn in globals.css), so it starts as soon
 // as the HTML paints instead of waiting for JS to load and hydrate.
-const LINE_DELAY = [0.35, 1.25, 2.9]
+const LINE_DELAY = [0.2, 0.6, 1.9]
 
 // INTELLIGENT assembles Transformers-style: the word is cut into slanted plates (2 per column),
-// each flies in from its own direction, swings flat and locks. At ~4.95s (globals.css) the plates
-// hand over to the whole word, whose circuit current then starts (5.4s). Seeded, not Math.random, so the
+// each flies in from its own direction, swings flat and locks. At ~3.9s (globals.css) the plates
+// hand over to the whole word, whose circuit current then starts (4.3s). Seeded, not Math.random, so the
 // server and client render the same cuts.
 type Plate = { clip: string; style: React.CSSProperties }
 const PLATE_COLS = 11
@@ -83,7 +83,7 @@ const plates: Plate[] = (() => {
       result.push({
         clip: `polygon(${points.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(", ")})`,
         style: {
-          "--d": `${(LINE_DELAY[1] + c * 0.12 + row * 0.15 + rand() * 0.12).toFixed(2)}s`,
+          "--d": `${(LINE_DELAY[1] + c * 0.08 + row * 0.15 + rand() * 0.12).toFixed(2)}s`,
           "--x": `${(side * (0.6 + rand() * 1.6)).toFixed(2)}em`,
           "--y": `${((row ? 1 : -1) * (0.4 + rand() * 0.9)).toFixed(2)}em`,
           "--r": `${(side * (20 + rand() * 70)).toFixed(0)}deg`,
@@ -113,8 +113,10 @@ function letterFloat(lineIndex: number, index: number): React.CSSProperties {
   } as React.CSSProperties
 }
 
-// Hero canvas runs at 30fps, like the backdrop, and stops while scrolled out of view
+// Hero canvas runs at 30fps, like the backdrop, and stops while scrolled out of view.
+// Phones and data-saver browsers get 15fps to spare battery and low-end CPUs.
 const FRAME_MS = 1000 / 30
+const LITE_FRAME_MS = 1000 / 15
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
 
@@ -131,6 +133,7 @@ function HeroField() {
     // Getter so the nav motion switch applies on the next frame
     const reducedMotion = { get matches() { return motionOff() } }
     const mobile = window.matchMedia("(max-width: 640px)")
+    const frameMs = liteDevice() ? LITE_FRAME_MS : FRAME_MS
     let animationFrame = 0
     let width = 0
     let height = 0
@@ -205,7 +208,7 @@ function HeroField() {
 
     const draw = (now: number) => {
       animationFrame = 0
-      if (now - last < FRAME_MS - 1) {
+      if (now - last < frameMs - 1) {
         schedule()
         return
       }
@@ -382,6 +385,8 @@ export function Hero() {
     const root = document.documentElement
     const remember = () => {
       introSeen = true
+      // The full opening plays once per browser tab; reloads and return visits in the tab skip it (bootScript)
+      try { sessionStorage.setItem("intro", "seen") } catch {}
     }
     if (root.dataset.intro === "skip" || motionOff()) return remember()
     root.dataset.intro = "play"
@@ -425,9 +430,10 @@ export function Hero() {
           <span className="hero-available__dot" aria-hidden="true" />
           {site.availability.toUpperCase()}
         </a>
-        <p className="eyebrow hero-kicker hero-in hero-in--kicker">
-          SOFTWARE ENGINEER · SYSTEMS BUILDER · AI / AUTOMATION
-        </p>
+        <h1 className="hero-name hero-in hero-in--kicker">
+          {site.name}
+          <span className="mono">{site.role.toUpperCase()} · {site.location.toUpperCase()}</span>
+        </h1>
 
         <div className="hero-title" aria-label="I build intelligent systems.">
           {lines.map((line, lineIndex) =>
@@ -471,12 +477,13 @@ export function Hero() {
         </div>
 
         <div className="hero-bottom">
-          <p className="hero-in hero-in--lead">
-            Complex, real-world problems — modelled clearly, then turned into software people can actually use.
-          </p>
+          <p className="hero-in hero-in--lead">{site.lead}</p>
           <div className="hero-cta-group hero-in hero-in--cta">
-            <span className="hero-cta-lead mono">Don’t just read my CV.</span>
-            <a href="#work" className="hero-cta">Explore what I can build ↓</a>
+            <a href="#lab" className="hero-cta">Try my live demos ↓</a>
+            <div className="hero-cta-row">
+              <a href={site.cv} download="Alvin_Tamale_CV.pdf" className="hero-button hero-button--primary">Download CV</a>
+              <a href={`mailto:${site.email}`} className="hero-button">Email me</a>
+            </div>
           </div>
         </div>
       </div>

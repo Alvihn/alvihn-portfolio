@@ -13,6 +13,12 @@ export type Project = {
   approach: string
   architecture: string[]
   outcome: string
+  // Who it was for and in what setting. Shown on the card and the case study when set.
+  context?: string
+  // What you personally did, one line each. Shown when set.
+  contributions?: string[]
+  // Concrete results: numbers, users, time saved, what shipped. Shown when set; leave out rather than guess.
+  results?: string[]
   featured?: boolean
 }
 
@@ -46,7 +52,7 @@ export const projects: Project[] = [
     description:
       "Connects banks, cooperatives, farmers and buyers through one traceable workflow — from financing to farmer settlement.",
     role: "Solution architecture · Full-stack engineering · Domain modelling",
-    status: "Platform concept",
+    status: "Built at E&M",
     technologies: ["Spring Boot", "Angular", "PostgreSQL"],
     themes: ["Fintech", "Agritech", "Aggregation", "Settlement"],
     flow: ["BANK", "ANCHOR", "FARMERS", "AGGREGATION", "SALE", "SETTLEMENT"],
@@ -57,6 +63,13 @@ export const projects: Project[] = [
     architecture: ["Actors & tenancy", "Financing", "Aggregation / inventory", "Settlement", "External payments"],
     outcome:
       "A reusable model for connecting agricultural operations with financing and controlled downstream settlement.",
+    context: "Built at E&M Technology House as part of UGAAP, its agricultural value-chain financing platform for farmers, cooperatives and lenders.",
+    contributions: [
+      "Developed features across the Spring Boot microservices and the Angular frontend.",
+      "Traced defects through the API gateway, Eureka, Redis and the database to their root cause, then shipped fixes.",
+      "Fixed integration errors between services and the frontend, including request and response mismatches and token failures.",
+      "Took GitHub issues end to end: reproduce, fix, raise the pull request, support QA.",
+    ],
     featured: true,
   },
   {
@@ -67,7 +80,7 @@ export const projects: Project[] = [
     description:
       "Evaluates borrowers beyond credit history — combining identity, device, telecom and financial signals into explainable loan decisions.",
     role: "Backend architecture · Scoring model · Integration design",
-    status: "Product architecture",
+    status: "Team research · architecture",
     technologies: ["Angular", "FastAPI", "Python", "PostgreSQL", "Redis", "RabbitMQ"],
     themes: ["Fintech", "Risk", "Scoring", "Automation"],
     flow: ["USER", "IDENTITY", "DEVICE", "TELECOM", "FINANCIAL DATA", "DECISION"],
@@ -78,6 +91,7 @@ export const projects: Project[] = [
     architecture: ["Mobile onboarding", "Data integrations", "Scoring engine", "Policy layer", "Loan operations"],
     outcome:
       "An architecture for policy-driven lending decisions with a clear path toward monitoring, auditability and model evolution.",
+    context: "Team research at E&M Technology House for a digital mobile loan management product, analysing requirements against the problem statement.",
     featured: true,
   },
 ]

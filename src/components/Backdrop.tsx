@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { MOTION_EVENT, motionOff } from "@/lib/motion"
+import { MOTION_EVENT, liteDevice, motionOff } from "@/lib/motion"
 
 // Fixed backdrop behind every section, drawn on ONE canvas. Back to front: drifting light, a
 // pulsing dot matrix, orbit rings with satellites, a 3D star stream flying out of a drifting
@@ -84,7 +84,9 @@ export function Backdrop() {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
 
-    let reduced = motionOff()
+    // Phones and low-power devices get one still frame instead of a 30fps loop behind the whole page
+    const still = () => motionOff() || liteDevice()
+    let reduced = still()
     let w = 0, h = 0, dpr = 1, focal = 1
     let matrix: HTMLCanvasElement, overlay: HTMLCanvasElement, sprite: HTMLCanvasElement, blueSprite: HTMLCanvasElement
     let dust: Dust[] = [], stars: Star[] = [], shapes: Shape[] = [], comets: Comet[] = []
@@ -397,7 +399,7 @@ export function Backdrop() {
     const onVisibility = () => (document.hidden ? stop() : start())
     // Motion switch in the nav: freeze on the current frame, or carry on from it
     const onMotion = () => {
-      reduced = motionOff()
+      reduced = still()
       if (reduced) stop()
       else start()
     }

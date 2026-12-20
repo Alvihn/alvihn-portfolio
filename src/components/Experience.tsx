@@ -5,6 +5,8 @@ import { EvolutionGlyph } from "./EvolutionGlyphs"
 import { SectionLabel } from "./SectionLabel"
 import { Pour } from "./Pour"
 import { motionOff } from "@/lib/motion"
+import { education, roles } from "@/data/experience"
+import { site } from "@/data/site"
 
 const timeline = [
   ["FOUNDATION", "IT & infrastructure", "Learned how technology actually works: hardware, networks, troubleshooting and the people who depend on it."],
@@ -48,8 +50,60 @@ export function Experience() {
   }, [])
 
   return (
-    <section id="about" className="section experience-section">
-      <SectionLabel index="06" status="5 STAGES">EVOLUTION</SectionLabel>
+    <section id="experience" className="section experience-section">
+      <SectionLabel index="03" status={`${roles.length} ROLES`}>EXPERIENCE</SectionLabel>
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">EXPERIENCE</p>
+          <h2><Pour>Where I’ve built<br /><em>and what I did.</em></Pour></h2>
+        </div>
+        <p>
+          <Pour start={0.3} step={0.006}>Banking, lending and agricultural-finance software in production, plus the
+          infrastructure years that taught me how systems fail.</Pour>
+        </p>
+      </div>
+
+      <ol className="roles">
+        {roles.map((role) => (
+          <li className="role" key={`${role.org}-${role.dates}`}>
+            <div className="role__meta mono">
+              <span>{role.dates}</span>
+              <span>{role.place}</span>
+            </div>
+            <div className="role__body">
+              <h3>{role.title}</h3>
+              <p className="role__org">{role.org}</p>
+              {role.summary && <p className="role__summary">{role.summary}</p>}
+              {role.groups.map((group) => (
+                <div className="role__group" key={group.name}>
+                  <h4>
+                    {group.name}
+                    {group.stack && <span className="mono">{group.stack}</span>}
+                  </h4>
+                  <ul>
+                    {group.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+        <li className="role role--education">
+          <div className="role__meta mono">
+            <span>{education.year}</span>
+            <span>EDUCATION</span>
+          </div>
+          <div className="role__body">
+            <h3>{education.degree}</h3>
+            <p className="role__org">{education.school}</p>
+            <p className="role__summary">{education.detail}</p>
+          </div>
+        </li>
+      </ol>
+      <p className="roles__cv">
+        <a href={site.cv} download="Alvin_Tamale_CV.pdf">Download the full CV (PDF) ↓</a>
+      </p>
+
       <SectionIntro />
       <div
         className={`timeline${animated ? " is-animated" : ""}${active === null ? "" : " has-active"}`}
@@ -124,6 +178,13 @@ function TimelineItem({ index, stage, title, text, active, visible, onActivate, 
         onActivate()
         boot()
       }}
+      // Keyboard: tabbing onto a stage activates it, like hovering
+      tabIndex={0}
+      onFocus={() => {
+        onActivate()
+        boot()
+      }}
+      onBlur={onDeactivate}
     >
       <div className="timeline-index" aria-hidden="true">
         <FlameRing id={`evo-ring-${index}`} active={active} />
@@ -174,13 +235,13 @@ function FlameRing({ id, active }: { id: string; active: boolean }) {
 
 function SectionIntro() {
   return (
-    <div className="section-heading">
+    <div className="section-heading evolution-heading">
       <div>
-        <p className="eyebrow">THE EVOLUTION</p>
+        <p className="eyebrow">HOW I GOT HERE</p>
         <h2><Pour>From fixing machines<br /><em>to designing systems.</em></Pour></h2>
       </div>
       <p>
-        <Pour start={0.95} step={0.018}>First the machine. Then the application. Then the architecture.
+        <Pour start={0.3} step={0.006}>First the machine. Then the application. Then the architecture.
         Now the intelligence around the system.</Pour>
       </p>
     </div>

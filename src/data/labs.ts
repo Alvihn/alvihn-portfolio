@@ -13,6 +13,8 @@ export type Lab = {
   demo?: string
   // Public repos only. Private projects never link to their code.
   source?: string
+  // Optional screenshot of the demo, a file in /public (e.g. "/lab/credit-decision-lab.png", 16:10). Shown on the card when set.
+  preview?: string
   // For demos hosted on this site: what runs for real in the browser, and what's left out
   demoNote?: { runs: string; leftOut: string }
 }

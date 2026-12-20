@@ -13,13 +13,13 @@ const steps = [
 export function Philosophy() {
   return (
     <section id="approach" className="section philosophy-section">
-      <SectionLabel index="05" status="6 STEPS">PHILOSOPHY</SectionLabel>
+      <SectionLabel index="06" status="6 STEPS">HOW I WORK</SectionLabel>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">ENGINEERING PHILOSOPHY</p>
+          <p className="eyebrow">HOW I WORK</p>
           <h2><Pour>Think in systems.<br /><em>Build in layers.</em></Pour></h2>
         </div>
-        <p><Pour start={0.95} step={0.018}>Start with the problem. Understand the context. Model the system. Then build.</Pour></p>
+        <p><Pour start={0.3} step={0.006}>Start with the problem. Understand the context. Model the system. Then build.</Pour></p>
       </div>
 
       <div className="philosophy-track">
