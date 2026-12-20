@@ -1,6 +1,7 @@
-// Public, open-source builds. Fictional or anonymised data only, so they can show real code
-// (and, where it runs in a browser, a live demo) without touching any former employer's IP.
+// Builds you can try. Fictional or anonymised data only, so they can show real behaviour
+// without touching any employer's IP or anyone's real money, records or accounts.
 export type Lab = {
+  slug: string
   code: string
   title: string
   eyebrow: string
@@ -8,14 +9,17 @@ export type Lab = {
   shows: string[]
   flow: string[]
   stack: string[]
-  // Leave out when the build can't run in a browser (a library, or an app that needs its own
-  // server). The card then shows OPEN SOURCE instead of LIVE and links to the source only.
+  // External demo URL, or a page on this site (starts with "/")
   demo?: string
-  source: string
+  // Public repos only. Private projects never link to their code.
+  source?: string
+  // For demos hosted on this site: what runs for real in the browser, and what's left out
+  demoNote?: { runs: string; leftOut: string }
 }
 
 export const labs: Lab[] = [
   {
+    slug: "credit-decision-lab",
     code: "LAB.01",
     title: "Explainable Credit Decisions",
     eyebrow: "Decision systems",
@@ -28,6 +32,7 @@ export const labs: Lab[] = [
     source: "https://github.com/Alvihn/credit-decision-lab",
   },
   {
+    slug: "evidence-finder",
     code: "LAB.02",
     title: "Evidence Finder",
     eyebrow: "Knowledge systems",
@@ -40,6 +45,7 @@ export const labs: Lab[] = [
     source: "https://github.com/Alvihn/evidence-finder",
   },
   {
+    slug: "jurischronicle-ai",
     code: "LAB.03",
     title: "JurisChronicle AI",
     eyebrow: "Legal AI",
@@ -48,9 +54,15 @@ export const labs: Lab[] = [
     shows: ["Redaction before AI", "Quotes checked against the page", "Tamper-evident audit trail", "7-day auto-shred"],
     flow: ["RECORDS", "LOCAL OCR", "REDACTION", "CHRONOLOGY", "DEMAND LETTER"],
     stack: ["Python", "FastAPI", "React", "Celery"],
+    demo: "/lab/jurischronicle-ai",
     source: "https://github.com/Alvihn/jurischronicle-ai",
+    demoNote: {
+      runs: "The project's own redaction rules, rule-based extractor, source check and SHA-256 audit chain, ported to run in your browser on a fictional patient's records.",
+      leftOut: "Local OCR of scans, the AI extractor, encryption at rest, the 7-day shredding and the demand letter run on the server, so they aren't part of this page.",
+    },
   },
   {
+    slug: "sms-money-parser",
     code: "LAB.04",
     title: "SMS Money Parser",
     eyebrow: "Fintech infrastructure",
@@ -59,6 +71,65 @@ export const labs: Lab[] = [
     shows: ["Sender trust checks", "Replay detection", "Learns new formats", "Every format tested in CI"],
     flow: ["SMS", "SENDER CHECK", "TEMPLATE", "TRANSACTION", "LEDGER"],
     stack: ["Kotlin", "Java", "Python", "JavaScript"],
+    demo: "/lab/sms-money-parser",
     source: "https://github.com/Alvihn/SMS-Money-Parser-Library",
+    demoNote: {
+      runs: "The library's JavaScript version with its full template file, the same templates the Kotlin, Java and Python versions use.",
+      leftOut: "Replay checks, format discovery and the ledger live in the Kotlin library. The Ssento demo shows what an app builds on top.",
+    },
+  },
+  {
+    slug: "ssento",
+    code: "LAB.05",
+    title: "Ssento Expense Tracker",
+    eyebrow: "Personal finance",
+    description:
+      "A local-first Android app that turns a phone's money SMS into a record of what was actually spent. Moves between your own accounts count as transfers, not spending, and the database is encrypted on the phone.",
+    shows: ["Transfer matching", "Fees counted as spending", "Review inbox, no guessing", "Encrypted on-device"],
+    flow: ["INBOX", "PARSER", "LEDGER", "REVIEW", "WEEKLY SUMMARY"],
+    stack: ["Kotlin", "Jetpack Compose", "Room"],
+    demo: "/lab/ssento",
+    demoNote: {
+      runs: "A made-up week of messages read by the public SMS Money Parser, then counted the way the app counts them: spending, income, transfers between your own lines, and what needs review.",
+      leftOut: "The app itself is private and runs on Android: SMS capture, the encrypted database, categories and learning new formats aren't part of this page.",
+    },
+  },
+  {
+    slug: "hybridbot",
+    code: "LAB.06",
+    title: "HybridBot",
+    eyebrow: "Trading systems",
+    description:
+      "A rule-based trading bot built around risk control: every trade has its exits set before it opens, size never grows to win back a loss, and hard safety stops end the day or the bot when losses pile up.",
+    shows: ["Exits set before entry", "Risk-based sizing", "Daily loss limit", "Drawdown kill switch"],
+    flow: ["PRICES", "SIGNAL", "SIZING", "SAFETY RULES", "EXIT"],
+    stack: ["Python", "Backtesting", "Paper trading"],
+    demo: "/lab/hybridbot",
+    demoNote: {
+      runs: "A simulation of how the bot works: a generic textbook signal and adjustable safety rules, backtested in your browser on made-up prices.",
+      leftOut: "The bot is private. Its real strategy, settings, broker connections and data aren't part of this page, and nothing here is trading advice.",
+    },
+  },
+  {
+    slug: "linkedin-autopilot",
+    code: "LAB.07",
+    title: "LinkedIn Autopilot",
+    eyebrow: "Automation",
+    description:
+      "A self-improving posting pipeline on GitHub Actions: approved posts are scheduled every day, then a weekly pass measures what worked, updates a playbook and drafts the next posts for approval.",
+    shows: ["Wins measured, not guessed", "A playbook that updates itself", "One experiment at a time", "Drafts wait for approval"],
+    flow: ["QUEUE", "SCHEDULER", "METRICS", "PLAYBOOK", "DRAFTS"],
+    stack: ["Python", "GitHub Actions", "REST APIs"],
+    demo: "/lab/linkedin-autopilot",
+    demoNote: {
+      runs: "A simulation of the weekly feedback loop on made-up posts, with simplified rules: which kinds of post beat the median, and next week's plan with one experiment.",
+      leftOut: "The pipeline is private. Its real rules, labels, prompts, accounts and post data aren't part of this page, and no post is real.",
+    },
   },
 ]
+
+export function getLab(slug: string) {
+  return labs.find((lab) => lab.slug === slug)
+}
+
+export const hostedLabs = labs.filter((lab) => lab.demo?.startsWith("/"))
