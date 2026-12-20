@@ -4,9 +4,10 @@ import { Pour } from "./Pour"
 
 // Open lab: public builds of the same patterns as the client systems above, with live demos and source.
 export function Lab() {
+  const liveCount = labs.filter((lab) => lab.demo).length
   return (
     <section id="lab" className="section lab-section">
-      <SectionLabel index="03" status={`${labs.length} LIVE DEMOS`}>OPEN LAB</SectionLabel>
+      <SectionLabel index="03" status={`${labs.length} BUILDS · ${liveCount} LIVE`}>OPEN LAB</SectionLabel>
       <div className="section-heading">
         <div>
           <p className="eyebrow">PUBLIC BUILDS</p>
@@ -14,7 +15,7 @@ export function Lab() {
         </div>
         <p>
           <Pour start={0.95} step={0.018}>The systems above belong to the companies I built them for. These are smaller,
-          open-source builds of the same patterns: fictional data, real code, running in your browser.</Pour>
+          open-source builds of the same patterns: fictional data and real code. The ones marked live run in your browser.</Pour>
         </p>
       </div>
 
@@ -23,7 +24,9 @@ export function Lab() {
           <article key={lab.code} className="lab-card">
             <div className="lab-card__top mono">
               <span>{lab.code}</span>
-              <span className="lab-card__live"><i aria-hidden="true" />LIVE</span>
+              {lab.demo
+                ? <span className="lab-card__live"><i aria-hidden="true" />LIVE</span>
+                : <span className="lab-card__open">OPEN SOURCE</span>}
             </div>
 
             <div className="lab-card__body">
@@ -48,7 +51,9 @@ export function Lab() {
               <span className="mono">{lab.stack.join(" · ")}</span>
               <span className="lab-card__links">
                 <a href={lab.source} target="_blank" rel="noreferrer" aria-label={`${lab.title} source code on GitHub`}>Source ↗</a>
-                <a href={lab.demo} target="_blank" rel="noreferrer" className="lab-card__demo" aria-label={`Open the ${lab.title} live demo`}>Open demo ↗</a>
+                {lab.demo && (
+                  <a href={lab.demo} target="_blank" rel="noreferrer" className="lab-card__demo" aria-label={`Open the ${lab.title} live demo`}>Open demo ↗</a>
+                )}
               </span>
             </div>
           </article>
