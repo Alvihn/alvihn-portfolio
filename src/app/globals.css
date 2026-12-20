@@ -365,12 +365,13 @@ a { color: inherit; text-decoration: none; }
 .project-card__footer { padding-top: 18px; color: #797783; font-size: .72rem; }
 .project-card__footer strong { color: var(--text); font-weight: 500; white-space: nowrap; }
 
-/* Open lab: two live, open-source demos. Green "LIVE" light = runs now, like the availability badge. */
+/* Open lab: open-source builds. Green "LIVE" light = runs now, like the availability badge; source-only builds get a plain label. */
 .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .lab-card { padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008)); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; transition: border-color .45s ease, background .45s ease; }
 .lab-card:hover, .lab-card:focus-within { border-color: rgba(176,150,255,.55); background: linear-gradient(145deg, rgba(176,150,255,.08), rgba(255,255,255,.01)); }
 .lab-card__top { display: flex; justify-content: space-between; color: #aaa8b8; }
 .lab-card__live { display: inline-flex; align-items: center; gap: 8px; color: #cdeedd; }
+.lab-card__open { color: #aaa8b8; letter-spacing: .08em; }
 .lab-card__live i { width: 6px; height: 6px; border-radius: 50%; background: #5be0a0; box-shadow: 0 0 10px rgba(91,224,160,.9); animation: statusPulse 2.2s ease-in-out infinite; }
 .lab-card__body { padding-top: 40px; }
 .lab-card h3 { font-size: clamp(2rem, 3.2vw, 3.4rem); line-height: 1; letter-spacing: -.055em; margin: 10px 0 20px; font-weight: 500; }
