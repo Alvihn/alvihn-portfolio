@@ -3,7 +3,7 @@ import { Children, cloneElement, Fragment, isValidElement, type CSSProperties, t
 // Splits text into words (keeping <em>, <br> and other markup) so each word can pour into place,
 // one after another, when its section module scrolls into view (see .pour-word in globals.css).
 // `start` (s) delays the first word; `step` (s) is the gap between words.
-export function Pour({ children, start = 0.35, step = 0.07 }: { children: ReactNode; start?: number; step?: number }) {
+export function Pour({ children, start = 0.2, step = 0.035 }: { children: ReactNode; start?: number; step?: number }) {
   let index = 0
   const split = (node: ReactNode): ReactNode =>
     Children.map(node, (child) => {

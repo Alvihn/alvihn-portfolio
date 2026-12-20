@@ -13,6 +13,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="eyebrow">{project.eyebrow}</p>
         <h3>{project.title}</h3>
         <p className="project-card__description">{project.description}</p>
+        {project.context && <p className="project-card__context">{project.context}</p>}
       </div>
 
       <div className="project-card__flow">
@@ -26,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="project-card__footer">
         <span>{project.role}</span>
-        <strong>Explore system ↗</strong>
+        <strong>Read the case study ↗</strong>
       </div>
     </Link>
   )

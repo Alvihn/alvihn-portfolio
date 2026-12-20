@@ -3,27 +3,40 @@ import { labs } from "@/data/labs"
 import { SectionLabel } from "./SectionLabel"
 import { Pour } from "./Pour"
 
-// Open lab: smaller builds of the same patterns as the client systems above, each with a live demo.
+// Open lab: smaller builds of the same patterns as the client systems below, each with a live demo.
+// It leads the page because it's the quickest proof: a recruiter or client can try one in seconds.
 // Public builds link to their source; private ones never do.
 export function Lab() {
   const liveCount = labs.filter((lab) => lab.demo).length
   return (
     <section id="lab" className="section lab-section">
-      <SectionLabel index="03" status={liveCount === labs.length ? `${labs.length} LIVE DEMOS` : `${labs.length} BUILDS · ${liveCount} LIVE`}>OPEN LAB</SectionLabel>
+      <SectionLabel index="01" status={liveCount === labs.length ? `${labs.length} LIVE DEMOS` : `${labs.length} BUILDS · ${liveCount} LIVE`}>OPEN LAB</SectionLabel>
       <div className="section-heading">
         <div>
           <p className="eyebrow">BUILDS YOU CAN TRY</p>
           <h2><Pour>Don’t take my word for it.<br /><em>Try it.</em></Pour></h2>
         </div>
         <p>
-          <Pour start={0.95} step={0.018}>The systems above belong to the companies I built them for. These are my own
-          builds of the same patterns, most of them open source: made-up data, real logic, running in your browser.</Pour>
+          <Pour start={0.3} step={0.006}>My own builds of the patterns I use at work, most of them open source:
+          made-up data, real logic, running in your browser. Each one takes under a minute to try.</Pour>
         </p>
       </div>
 
       <div className="lab-grid">
         {labs.map((lab) => (
-          <article key={lab.code} className="lab-card">
+          <article key={lab.code} className={`lab-card${lab.demo ? " lab-card--live" : ""}`}>
+            {lab.preview && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="lab-card__preview"
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${lab.preview}`}
+                alt={`Screenshot of the ${lab.title} demo`}
+                width={640}
+                height={400}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
             <div className="lab-card__top mono">
               <span>{lab.code}</span>
               {lab.demo

@@ -5,14 +5,12 @@ import { site } from "@/data/site"
 import { MOTION_EVENT, motionOff, setMotion, systemReducedMotion } from "@/lib/motion"
 
 const modules = [
-  { id: "premise", index: "01", name: "Premise" },
-  { id: "work", index: "02", name: "Systems" },
-  { id: "lab", index: "03", name: "Lab" },
-  { id: "toolbox", index: "04", name: "Toolbox" },
-  { id: "approach", index: "05", name: "Philosophy" },
-  { id: "about", index: "06", name: "Evolution" },
-  { id: "direction", index: "07", name: "Direction" },
-  { id: "contact", index: "08", name: "Contact" },
+  { id: "lab", index: "01", name: "Demos" },
+  { id: "work", index: "02", name: "Work" },
+  { id: "experience", index: "03", name: "Experience" },
+  { id: "toolbox", index: "04", name: "Skills" },
+  { id: "services", index: "05", name: "Services" },
+  { id: "contact", index: "07", name: "Contact" },
 ]
 
 // Fixed HUD bar: jump links to every module, the module in view (also kept in the URL hash),
@@ -129,6 +127,7 @@ export function SiteNav() {
           >
             MOTION <b>{motion === "on" ? "ON" : "OFF"}</b>
           </button>
+          <a href={site.cv} download="Alvin_Tamale_CV.pdf" className="site-nav__button site-nav__cv mono">CV ↓</a>
           <a href="#contact" className="site-nav__cta mono">CONTACT</a>
           <button
             type="button"

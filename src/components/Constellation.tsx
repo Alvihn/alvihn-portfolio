@@ -75,13 +75,13 @@ export function Constellation() {
 
   return (
     <section id="toolbox" className="section constellation-section">
-      <SectionLabel index="04" status="INTERACTIVE">TOOLBOX · SYSTEM MAP</SectionLabel>
+      <SectionLabel index="04" status="INTERACTIVE">SKILLS · SYSTEM MAP</SectionLabel>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THE TOOLBOX</p>
+          <p className="eyebrow">SKILLS</p>
           <h2><Pour>Technologies are tools.<br /><em>Systems are the craft.</em></Pour></h2>
         </div>
-        <p><Pour start={0.95} step={0.018}>The stack changes. The thinking doesn’t. Every tool here is wired to the systems it actually runs in.</Pour></p>
+        <p><Pour start={0.3} step={0.006}>The stack changes. The thinking doesn’t. Every tool here is wired to the systems it actually runs in.</Pour></p>
       </div>
 
       <div className="toolbox-filters" role="group" aria-label="Filter by system">

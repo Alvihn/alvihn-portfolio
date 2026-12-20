@@ -12,7 +12,14 @@ export const site = {
   description:
     "Software engineer in Kampala building intelligent systems across AI, fintech and agritech. Explore systems for operational intelligence, agricultural finance and micro-lending.",
   tagline: "I build intelligent systems that turn complex real-world problems into usable technology.",
-  role: "Software Engineer · Systems Builder",
+  role: "Full-Stack Software Engineer",
+  // Hero lead, first person. Facts here come from the CV in /public.
+  lead:
+    "I'm a full-stack engineer at E&M Technology House in Kampala, building banking and agricultural-finance software for banks, SACCOs and lenders with Spring Boot, Angular, Python and Next.js.",
+  employer: "E&M Technology House",
+  timezone: "Kampala, EAT (UTC+3)",
+  // How quickly you usually answer an enquiry, e.g. "within one working day". Left empty, nothing is shown.
+  replyTime: "",
   location: "Kampala, Uganda",
   // Shown in the hero badge only. Update or remove once you've taken a new role.
   availability: "Available for new work",
