@@ -20,10 +20,6 @@ export function Contact() {
             <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
-          <p className="contact-cv">
-            Hiring? My CV has the full detail.
-            <a href={site.cv} download="Alvin_Tamale_CV.pdf">Download CV (PDF) ↓</a>
-          </p>
         </div>
         <ContactOrbit />
       </div>

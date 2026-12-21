@@ -6,7 +6,6 @@ import { SectionLabel } from "./SectionLabel"
 import { Pour } from "./Pour"
 import { motionOff } from "@/lib/motion"
 import { education, roles } from "@/data/experience"
-import { site } from "@/data/site"
 
 const timeline = [
   ["FOUNDATION", "IT & infrastructure", "Learned how technology actually works: hardware, networks, troubleshooting and the people who depend on it."],
@@ -100,9 +99,6 @@ export function Experience() {
           </div>
         </li>
       </ol>
-      <p className="roles__cv">
-        <a href={site.cv} download="Alvin_Tamale_CV.pdf">Download the full CV (PDF) ↓</a>
-      </p>
 
       <SectionIntro />
       <div

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { site } from "@/data/site"
+import { EnquiryForm } from "./EnquiryForm"
 import { SectionLabel } from "./SectionLabel"
 import { Pour } from "./Pour"
 
@@ -29,18 +30,7 @@ const offers = [
   },
 ]
 
-const enquiry = [
-  "Hi Alvin,",
-  "",
-  "What I'm building:",
-  "Who will use it:",
-  "Timeline:",
-  "Budget range:",
-  "",
-].join("\n")
-
 export function Services() {
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(enquiry)}`
   return (
     <section id="services" className="section services-section">
       <SectionLabel index="05" status="OPEN TO PROJECTS">SERVICES</SectionLabel>
@@ -89,10 +79,14 @@ export function Services() {
           )}
           <div>
             <dt className="mono">TO START</dt>
-            <dd>Send a few lines on what you need. I’ll reply with questions or a short plan.</dd>
+            <dd>Fill in the enquiry below. I’ll reply with questions or a short plan.</dd>
           </div>
         </dl>
-        <a href={mailto} className="hero-button hero-button--primary">Start a project enquiry</a>
+      </div>
+
+      <div className="enquiry-wrap" id="enquiry">
+        <h3>Start a project enquiry</h3>
+        <EnquiryForm />
       </div>
     </section>
   )
